@@ -79,10 +79,10 @@ def validate_registration(data, today, adult_age):
     if values["is_minor"]:
         # Menores: o pedido de consentimento parental faz parte do registo (US_B005).
         if not 2 <= len(values["guardian_name"]) <= 120:
-            errors["guardian_name"] = "Indique o nome do encarregado de educação."
+            errors["guardian_name"] = "Indica o nome do encarregado de educação."
         validate_email(values["guardian_email"], "guardian_email", errors)
         if values["guardian_email"] and values["guardian_email"] == values["email"]:
-            errors["guardian_email"] = "O email do encarregado de educação tem de ser diferente do seu."
+            errors["guardian_email"] = "O email do encarregado de educação tem de ser diferente do teu."
     return values, errors
 
 
@@ -102,7 +102,7 @@ def validate_profile_update(data):
         if field in data:
             values[field] = _optional_id(data, field, errors)
     if "language_id" in values and values["language_id"] is None and "language_id" not in errors:
-        errors["language_id"] = "Indique o idioma."
+        errors["language_id"] = "Indica o idioma."
     if "img_url" in data:
         url = data["img_url"]
         if url in (None, ""):

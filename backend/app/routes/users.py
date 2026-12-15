@@ -56,7 +56,7 @@ def update_profile():
     """US_B012 – atualiza os dados pessoais que o utilizador pode alterar."""
     data = request.get_json(silent=True)
     if not isinstance(data, dict) or not data:
-        return error("Pedido inválido: envie em JSON os campos a alterar.", 400)
+        return error("Pedido inválido: envia em JSON os campos a alterar.", 400)
     session = get_session()
     user = _current_user(session)
     if user is None:

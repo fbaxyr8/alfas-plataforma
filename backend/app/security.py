@@ -55,13 +55,13 @@ def login_required(*roles):
             try:
                 payload = jwt.decode(token, current_app.config["SECRET_KEY"], algorithms=["HS256"])
             except jwt.ExpiredSignatureError:
-                return error("A sessão expirou. Inicie sessão novamente.", 401)
+                return error("A sessão expirou. Inicia sessão novamente.", 401)
             except jwt.InvalidTokenError:
                 return error("Token inválido.", 401)
             g.user_id = int(payload["sub"])
             g.roles = payload.get("roles", [])
             if roles and not set(roles) & set(g.roles):
-                return error("Não tem permissão para este pedido.", 403)
+                return error("Não tens permissão para este pedido.", 403)
             return view(*args, **kwargs)
         return wrapper
     return decorator

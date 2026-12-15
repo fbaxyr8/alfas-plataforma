@@ -63,7 +63,7 @@ def completed_resources(user_id):
         WHERE user_id = :user_id AND completed_at IS NOT NULL;
     """
     if user_id != g.user_id and not {"manager", "admin"} & set(g.roles):
-        return error("Não tem permissão para este pedido.", 403)
+        return error("Não tens permissão para este pedido.", 403)
     session = get_session()
     if session.get(User, user_id) is None:
         return error("Utilizador não encontrado.", 404)

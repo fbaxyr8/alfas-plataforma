@@ -16,9 +16,9 @@ bp = Blueprint("auth", __name__, url_prefix="/api/auth")
 
 # Mensagem de cada estado de conta que ainda não (ou já não) permite entrar na plataforma.
 BLOCKED_STATES = {
-    "PENDING_VERIFICATION": "Confirme o seu email antes de iniciar sessão.",
+    "PENDING_VERIFICATION": "Confirma o teu email antes de iniciar sessão.",
     "PENDING_CONSENT": "A conta aguarda o consentimento do encarregado de educação.",
-    "SUSPENDED": "A conta está suspensa. Contacte a equipa da plataforma.",
+    "SUSPENDED": "A conta está suspensa. Contacta a equipa da plataforma.",
     "PENDING_DELETION": "A conta tem um pedido de eliminação em curso.",
     "DELETED": "A conta foi eliminada.",
 }
@@ -42,7 +42,7 @@ def register():
     """US_B010 – regista um utilizador. Menores ficam com um pedido de consentimento parental."""
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
-        return error("Pedido inválido: envie os dados em JSON.", 400)
+        return error("Pedido inválido: envia os dados em JSON.", 400)
 
     values, errors = validate_registration(data, date.today(), current_app.config["ADULT_AGE"])
     session = get_session()
@@ -95,11 +95,11 @@ def login():
     """US_B011 – valida as credenciais e devolve um token de sessão (JWT)."""
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
-        return error("Pedido inválido: envie os dados em JSON.", 400)
+        return error("Pedido inválido: envia os dados em JSON.", 400)
     email = data.get("email").strip().lower() if isinstance(data.get("email"), str) else ""
     password = data.get("password") if isinstance(data.get("password"), str) else ""
     if not email or not password:
-        return error("Indique o email e a palavra-passe.", 400)
+        return error("Indica o email e a palavra-passe.", 400)
 
     user = get_session().scalar(select(User).where(User.email == email))
     if user is None:
