@@ -30,6 +30,7 @@ flake8 .
 | POST | `/api/auth/login` | US_B011 | Login; devolve o token de sessão (JWT) |
 | GET | `/api/users/me` | US_B012 | Perfil do utilizador autenticado |
 | PUT | `/api/users/me` | US_B012 | Atualiza nome, género, ano de escolaridade, idioma e fotografia |
+| GET | `/api/stats/users` | US_B013 | N.º de utilizadores registados e ativos (manager/admin) |
 
 Os endpoints protegidos exigem o cabeçalho `Authorization: Bearer <token>`.
 Os erros têm sempre o formato `{"erro": "mensagem"}`; os de validação incluem `"campos"`, com a
@@ -81,3 +82,11 @@ Exigem sessão. O `PUT` aceita só os campos a alterar, entre `name`, `gender_id
 `schoolyear_id`, `language_id` e `img_url` (por exemplo `{"schoolyear_id": 5}`), e devolve o perfil
 atualizado. O email, a data de nascimento e a palavra-passe não se alteram por aqui, porque têm
 fluxos próprios (confirmação por email e consentimento parental).
+
+### Indicadores da dashboard (`/api/stats/...`)
+
+Exigem sessão de um manager ou administrador. Cada endpoint tem, na docstring, a query SQL
+equivalente à que o SQLAlchemy gera, para servir de referência no relatório.
+
+- `GET /api/stats/users` → `{"registados": 120, "ativos": 95}`. Contam todas as contas exceto as
+  eliminadas; ativas são as que estão no estado `ACTIVE`.

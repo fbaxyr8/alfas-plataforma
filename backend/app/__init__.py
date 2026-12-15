@@ -4,7 +4,7 @@ from flask import Flask, jsonify
 from . import database
 from .config import Config
 from .responses import error
-from .routes import auth, users
+from .routes import auth, stats, users
 
 
 def create_app(config=None):
@@ -17,6 +17,7 @@ def create_app(config=None):
     database.init_app(app)
     app.register_blueprint(auth.bp)
     app.register_blueprint(users.bp)
+    app.register_blueprint(stats.bp)
 
     @app.get("/api/health")
     def health():
