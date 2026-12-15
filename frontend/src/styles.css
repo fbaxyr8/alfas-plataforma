@@ -51,6 +51,21 @@ a { color: var(--cor-primaria-escura); }
 .hero p { font-size: 1.125rem; color: var(--cor-texto-suave); }
 .page-narrow { max-width: 420px; margin: 0 auto; }
 
+.nav-user { display: flex; align-items: center; gap: 0.5rem; padding-left: 0.75rem; color: var(--cor-texto-suave); }
+.link-button { border: 0; background: none; padding: 0.5rem 0.75rem; font: inherit; color: var(--cor-primaria-escura); cursor: pointer; text-decoration: underline; }
+
+/* Formulários */
+.muted { color: var(--cor-texto-suave); }
+.card { background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 1.5rem; }
+.form { display: flex; flex-direction: column; gap: 0.5rem; }
+.form label { font-weight: 600; margin-top: 0.5rem; }
+.form input { font: inherit; padding: 0.6rem 0.75rem; border: 1px solid var(--cor-borda); border-radius: var(--raio); }
+.form input:focus { outline: 2px solid var(--cor-primaria); outline-offset: 1px; border-color: var(--cor-primaria); }
+.form-error { min-height: 1.5em; margin: 0.25rem 0; color: var(--cor-erro); }
+.button { font: inherit; font-weight: 600; padding: 0.7rem 1rem; border: 0; border-radius: var(--raio); background: var(--cor-primaria); color: #fff; cursor: pointer; }
+.button:hover { background: var(--cor-primaria-escura); }
+.button:disabled { opacity: 0.6; cursor: wait; }
+
 /* Ecrãs pequenos: a navegação passa a menu que abre e fecha */
 @media (max-width: 640px) {
   .menu-toggle {

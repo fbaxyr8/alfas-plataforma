@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { useAuth } from '../auth.jsx'
 
 // Ligações da navegação principal. As páginas seguintes (US_B005, US_B007, US_B008) acrescentam-se aqui.
 const LINKS = [
@@ -7,6 +8,7 @@ const LINKS = [
 ]
 
 export default function Header() {
+  const { user, logout } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
 
@@ -35,6 +37,18 @@ export default function Header() {
                 </NavLink>
               </li>
             ))}
+            {user ? (
+              <li className="nav-user">
+                <span>Olá, {user.name.split(' ')[0]}</span>
+                <button type="button" className="link-button" onClick={() => { logout(); closeMenu() }}>
+                  Sair
+                </button>
+              </li>
+            ) : (
+              <li>
+                <NavLink to="/login" onClick={closeMenu}>Entrar</NavLink>
+              </li>
+            )}
           </ul>
         </nav>
       </div>

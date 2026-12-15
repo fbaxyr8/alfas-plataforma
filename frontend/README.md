@@ -22,7 +22,9 @@ npm run build        # versão de produção em dist/ (é o que o CI verifica)
 
 ```
 src/
-  main.jsx             ponto de entrada (React + router)
+  main.jsx             ponto de entrada (React + router + sessão)
+  api.js               pedidos à API Flask (JSON, cabeçalho Authorization)
+  auth.jsx             sessão do utilizador: login, logout e token (em sessionStorage)
   App.jsx              rotas da aplicação
   styles.css           estilos base (cores provisórias até ao guia de estilo, US_B003)
   components/
@@ -31,5 +33,12 @@ src/
     Footer.jsx         rodapé
   pages/
     Home.jsx           página inicial (provisória até ao protótipo, US_B001)
+    Login.jsx          página de login (US_B006)
     NotFound.jsx       página 404
 ```
+
+## Sessão
+
+O login (`/login`) envia o email e a palavra-passe para `POST /api/auth/login`. O token JWT e os
+dados básicos do utilizador ficam em `sessionStorage`, que se apaga ao fechar o separador. As
+páginas que precisem da API protegida obtêm o token com `useAuth()` e passam-no a `apiRequest`.
