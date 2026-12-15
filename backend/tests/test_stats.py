@@ -45,3 +45,27 @@ def test_recursos_publicados_e_inscricoes(client, db, manager):
 def test_plataforma_vazia(client, manager):
     assert client.get("/api/stats/platform", headers=manager).get_json() == \
         {"recursos_publicados": 0, "inscricoes": 0}
+
+
+def test_recursos_concluidos_pelo_proprio_utilizador(client, db, login):
+    a, b, c = (create_resource(db, nome) for nome in ("Sono", "Nutrição", "Ansiedade"))
+    ana = create_user(db, "ana@exemplo.pt")
+    enroll(db, ana, a, completed=True)
+    enroll(db, ana, b, completed=True)
+    enroll(db, ana, c)
+    resp = client.get(f"/api/stats/users/{ana.id}/completed", headers=login("ana@exemplo.pt"))
+    assert resp.status_code == 200
+    assert resp.get_json() == {"utilizador": ana.id, "recursos_concluidos": 2}
+
+
+def test_outro_utilizador_nao_ve_e_manager_ve(client, db, login, manager):
+    ana = create_user(db, "ana@exemplo.pt")
+    create_user(db, "rui@exemplo.pt")
+    enroll(db, ana, create_resource(db, "Sono"), completed=True)
+    url = f"/api/stats/users/{ana.id}/completed"
+    assert client.get(url, headers=login("rui@exemplo.pt")).status_code == 403
+    assert client.get(url, headers=manager).get_json()["recursos_concluidos"] == 1
+
+
+def test_utilizador_inexistente(client, manager):
+    assert client.get("/api/stats/users/9999/completed", headers=manager).status_code == 404

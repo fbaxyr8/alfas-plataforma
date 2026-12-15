@@ -1,9 +1,10 @@
 """Queries de indicadores para a dashboard (managers e administradores)."""
-from flask import Blueprint, jsonify
+from flask import Blueprint, g, jsonify
 from sqlalchemy import case, func, select
 
 from ..database import get_session
 from ..models import Resource, ResourceState, ResourceUser, User, UserState
+from ..responses import error
 from ..security import login_required
 
 bp = Blueprint("stats", __name__, url_prefix="/api/stats")
@@ -26,7 +27,8 @@ def users_summary():
         .where(UserState.state != "DELETED")
     )
     registered, active = get_session().execute(query).one()
-    return jsonify(registados=registered, ativos=active or 0)
+    # No MySQL, SUM devolve DECIMAL; o int() garante números (e não texto) no JSON.
+    return jsonify(registados=int(registered), ativos=int(active or 0))
 
 
 @bp.get("/platform")
@@ -45,4 +47,28 @@ def platform_summary():
     ).scalar_subquery()
     enrollments = select(func.count(ResourceUser.id)).scalar_subquery()
     resources, enrolled = get_session().execute(select(published, enrollments)).one()
-    return jsonify(recursos_publicados=resources, inscricoes=enrolled)
+    return jsonify(recursos_publicados=int(resources), inscricoes=int(enrolled))
+
+
+@bp.get("/users/<int:user_id>/completed")
+@login_required()
+def completed_resources(user_id):
+    """US_B015 – número de recursos concluídos por um utilizador.
+
+    O próprio utilizador vê os seus; managers e administradores veem os de qualquer utilizador.
+
+    SQL equivalente:
+        SELECT COUNT(*) AS recursos_concluidos
+        FROM resource_user
+        WHERE user_id = :user_id AND completed_at IS NOT NULL;
+    """
+    if user_id != g.user_id and not {"manager", "admin"} & set(g.roles):
+        return error("Não tem permissão para este pedido.", 403)
+    session = get_session()
+    if session.get(User, user_id) is None:
+        return error("Utilizador não encontrado.", 404)
+    completed = session.scalar(
+        select(func.count(ResourceUser.id))
+        .where(ResourceUser.user_id == user_id, ResourceUser.completed_at.is_not(None))
+    )
+    return jsonify(utilizador=user_id, recursos_concluidos=int(completed))

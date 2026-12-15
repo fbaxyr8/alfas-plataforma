@@ -32,6 +32,7 @@ flake8 .
 | PUT | `/api/users/me` | US_B012 | Atualiza nome, género, ano de escolaridade, idioma e fotografia |
 | GET | `/api/stats/users` | US_B013 | N.º de utilizadores registados e ativos (manager/admin) |
 | GET | `/api/stats/platform` | US_B014 | N.º de recursos publicados e de inscrições (manager/admin) |
+| GET | `/api/stats/users/<id>/completed` | US_B015 | N.º de recursos concluídos por um utilizador |
 
 Os endpoints protegidos exigem o cabeçalho `Authorization: Bearer <token>`.
 Os erros têm sempre o formato `{"erro": "mensagem"}`; os de validação incluem `"campos"`, com a
@@ -93,3 +94,6 @@ equivalente à que o SQLAlchemy gera, para servir de referência no relatório.
   eliminadas; ativas são as que estão no estado `ACTIVE`.
 - `GET /api/stats/platform` → `{"recursos_publicados": 12, "inscricoes": 340}`. Os recursos
   contam só no estado `PUBLISHED`; as inscrições são todas as linhas de `resource_user`.
+- `GET /api/stats/users/<id>/completed` → `{"utilizador": 7, "recursos_concluidos": 3}`. Conta as
+  inscrições do utilizador com `completed_at` preenchido. O próprio utilizador pode consultar os
+  seus valores; managers e administradores podem consultar os de qualquer utilizador.
