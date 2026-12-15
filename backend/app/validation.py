@@ -84,3 +84,31 @@ def validate_registration(data, today, adult_age):
         if values["guardian_email"] and values["guardian_email"] == values["email"]:
             errors["guardian_email"] = "O email do encarregado de educação tem de ser diferente do seu."
     return values, errors
+
+
+# Campos que o utilizador pode alterar no perfil. Email, data de nascimento e palavra-passe
+# têm fluxos próprios (confirmação por email e consentimento parental).
+PROFILE_FIELDS = ("name", "gender_id", "schoolyear_id", "language_id", "img_url")
+
+
+def validate_profile_update(data):
+    """Valida uma alteração ao perfil. Devolve (campos a alterar, erros por campo)."""
+    errors = {field: "Este campo não pode ser alterado no perfil." for field in data if field not in PROFILE_FIELDS}
+    values = {}
+    if "name" in data:
+        values["name"] = _text(data, "name")
+        validate_name(values["name"], errors)
+    for field in ("gender_id", "schoolyear_id", "language_id"):
+        if field in data:
+            values[field] = _optional_id(data, field, errors)
+    if "language_id" in values and values["language_id"] is None and "language_id" not in errors:
+        errors["language_id"] = "Indique o idioma."
+    if "img_url" in data:
+        url = data["img_url"]
+        if url in (None, ""):
+            values["img_url"] = None
+        elif isinstance(url, str) and len(url) <= 255 and url.startswith(("http://", "https://")):
+            values["img_url"] = url.strip()
+        else:
+            errors["img_url"] = "Endereço de imagem inválido."
+    return values, errors

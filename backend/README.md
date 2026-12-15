@@ -28,6 +28,8 @@ flake8 .
 | GET | `/api/health` | – | Estado da API |
 | POST | `/api/auth/register` | US_B010 | Registo; menores ficam com pedido de consentimento parental |
 | POST | `/api/auth/login` | US_B011 | Login; devolve o token de sessão (JWT) |
+| GET | `/api/users/me` | US_B012 | Perfil do utilizador autenticado |
+| PUT | `/api/users/me` | US_B012 | Atualiza nome, género, ano de escolaridade, idioma e fotografia |
 
 Os endpoints protegidos exigem o cabeçalho `Authorization: Bearer <token>`.
 Os erros têm sempre o formato `{"erro": "mensagem"}`; os de validação incluem `"campos"`, com a
@@ -72,3 +74,10 @@ Pedido `{"email", "password"}`. Resposta `200`:
 O token é um JWT assinado com `SECRET_KEY` e vale `TOKEN_HOURS` horas (8 por omissão). Email
 desconhecido e palavra-passe errada dão a mesma resposta `401`, para não revelar que contas
 existem. Contas que ainda não estão `ACTIVE` recebem `403` com o campo `estado`.
+
+### GET e PUT /api/users/me
+
+Exigem sessão. O `PUT` aceita só os campos a alterar, entre `name`, `gender_id`,
+`schoolyear_id`, `language_id` e `img_url` (por exemplo `{"schoolyear_id": 5}`), e devolve o perfil
+atualizado. O email, a data de nascimento e a palavra-passe não se alteram por aqui, porque têm
+fluxos próprios (confirmação por email e consentimento parental).
