@@ -1,6 +1,6 @@
 """Configuração comum dos testes: API ligada a uma base de dados SQLite temporária."""
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import pytest
@@ -8,9 +8,12 @@ from sqlalchemy.orm import Session
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from sqlalchemy import select  # noqa: E402
+
 from app import create_app  # noqa: E402
 from app.database import Base  # noqa: E402
-from app.models import Gender, Language, Role, SchoolYear, UserState  # noqa: E402
+from app.models import Gender, Language, Role, SchoolYear, User, UserState  # noqa: E402
+from app.security import hash_password  # noqa: E402
 
 
 def _rows(column, values):
@@ -62,3 +65,31 @@ def db(app):
     """Sessão para preparar e verificar dados diretamente na base de dados de teste."""
     with Session(app.extensions["db_engine"]) as session:
         yield session
+
+
+def create_user(db, email, password="segredo123", state="ACTIVE", roles=("user",), **fields):
+    """Cria um utilizador diretamente na base de dados (sem passar pelo registo)."""
+    user = User(
+        name=fields.pop("name", "Utilizador de Teste"),
+        email=email,
+        password=hash_password(password),
+        birth_date=fields.pop("birth_date", years_ago(20)),
+        state=db.scalar(select(UserState).where(UserState.state == state)),
+        language=db.scalar(select(Language).where(Language.code == "pt")),
+        created_at=datetime(2026, 12, 1, 10, 0),
+        **fields,
+    )
+    user.roles = list(db.scalars(select(Role).where(Role.name.in_(roles))))
+    db.add(user)
+    db.commit()
+    return user
+
+
+@pytest.fixture
+def login(client):
+    """Inicia sessão e devolve o cabeçalho Authorization para usar nos pedidos."""
+    def _login(email, password="segredo123"):
+        resp = client.post("/api/auth/login", json={"email": email, "password": password})
+        assert resp.status_code == 200, resp.get_json()
+        return {"Authorization": f"Bearer {resp.get_json()['token']}"}
+    return _login

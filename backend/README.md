@@ -27,7 +27,9 @@ flake8 .
 |---|---|---|---|
 | GET | `/api/health` | – | Estado da API |
 | POST | `/api/auth/register` | US_B010 | Registo; menores ficam com pedido de consentimento parental |
+| POST | `/api/auth/login` | US_B011 | Login; devolve o token de sessão (JWT) |
 
+Os endpoints protegidos exigem o cabeçalho `Authorization: Bearer <token>`.
 Os erros têm sempre o formato `{"erro": "mensagem"}`; os de validação incluem `"campos"`, com a
 mensagem de cada campo inválido.
 
@@ -53,3 +55,20 @@ confirmação e de consentimento fica para a Sprint C.
 
 Respostas: `201` com `{"id", "estado", "consentimento_parental"}`, `400` (dados inválidos) ou
 `409` (email já registado).
+
+### POST /api/auth/login
+
+Pedido `{"email", "password"}`. Resposta `200`:
+
+```json
+{
+  "token": "eyJhbGciOi...",
+  "tipo": "Bearer",
+  "expira_em": 28800,
+  "utilizador": {"id": 7, "name": "Ana Silva", "email": "ana@exemplo.pt", "perfis": ["user"]}
+}
+```
+
+O token é um JWT assinado com `SECRET_KEY` e vale `TOKEN_HOURS` horas (8 por omissão). Email
+desconhecido e palavra-passe errada dão a mesma resposta `401`, para não revelar que contas
+existem. Contas que ainda não estão `ACTIVE` recebem `403` com o campo `estado`.

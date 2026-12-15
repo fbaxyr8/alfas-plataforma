@@ -9,10 +9,19 @@ from sqlalchemy.exc import IntegrityError
 from ..database import get_session
 from ..models import Gender, Language, ParentalConsent, Role, SchoolYear, User, UserState
 from ..responses import error
-from ..security import hash_password
+from ..security import burn_password_check, check_password, create_token, hash_password
 from ..validation import validate_registration
 
 bp = Blueprint("auth", __name__, url_prefix="/api/auth")
+
+# Mensagem de cada estado de conta que ainda não (ou já não) permite entrar na plataforma.
+BLOCKED_STATES = {
+    "PENDING_VERIFICATION": "Confirme o seu email antes de iniciar sessão.",
+    "PENDING_CONSENT": "A conta aguarda o consentimento do encarregado de educação.",
+    "SUSPENDED": "A conta está suspensa. Contacte a equipa da plataforma.",
+    "PENDING_DELETION": "A conta tem um pedido de eliminação em curso.",
+    "DELETED": "A conta foi eliminada.",
+}
 
 
 def utc_now():
@@ -79,3 +88,33 @@ def register():
         return error("Já existe uma conta com este email.", 409)
 
     return jsonify(id=user.id, estado="PENDING_VERIFICATION", consentimento_parental=values["is_minor"]), 201
+
+
+@bp.post("/login")
+def login():
+    """US_B011 – valida as credenciais e devolve um token de sessão (JWT)."""
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return error("Pedido inválido: envie os dados em JSON.", 400)
+    email = data.get("email").strip().lower() if isinstance(data.get("email"), str) else ""
+    password = data.get("password") if isinstance(data.get("password"), str) else ""
+    if not email or not password:
+        return error("Indique o email e a palavra-passe.", 400)
+
+    user = get_session().scalar(select(User).where(User.email == email))
+    if user is None:
+        burn_password_check(password)
+        return error("Email ou palavra-passe incorretos.", 401)
+    if not check_password(password, user.password):
+        return error("Email ou palavra-passe incorretos.", 401)
+    if user.state.state in BLOCKED_STATES:
+        return error(BLOCKED_STATES[user.state.state], 403, estado=user.state.state)
+
+    roles = sorted(role.name for role in user.roles)
+    token, expires_in = create_token(user.id, roles)
+    return jsonify(
+        token=token,
+        tipo="Bearer",
+        expira_em=expires_in,
+        utilizador={"id": user.id, "name": user.name, "email": user.email, "perfis": roles},
+    )
