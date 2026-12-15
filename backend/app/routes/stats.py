@@ -3,7 +3,7 @@ from flask import Blueprint, jsonify
 from sqlalchemy import case, func, select
 
 from ..database import get_session
-from ..models import User, UserState
+from ..models import Resource, ResourceState, ResourceUser, User, UserState
 from ..security import login_required
 
 bp = Blueprint("stats", __name__, url_prefix="/api/stats")
@@ -27,3 +27,22 @@ def users_summary():
     )
     registered, active = get_session().execute(query).one()
     return jsonify(registados=registered, ativos=active or 0)
+
+
+@bp.get("/platform")
+@login_required("manager", "admin")
+def platform_summary():
+    """US_B014 – número de recursos publicados e de inscrições realizadas até ao momento.
+
+    SQL equivalente:
+        SELECT (SELECT COUNT(*) FROM resources r
+                JOIN resourcestates s ON s.id = r.resourcestate_id
+                WHERE s.state = 'PUBLISHED') AS recursos_publicados,
+               (SELECT COUNT(*) FROM resource_user) AS inscricoes;
+    """
+    published = (
+        select(func.count(Resource.id)).join(Resource.state).where(ResourceState.state == "PUBLISHED")
+    ).scalar_subquery()
+    enrollments = select(func.count(ResourceUser.id)).scalar_subquery()
+    resources, enrolled = get_session().execute(select(published, enrollments)).one()
+    return jsonify(recursos_publicados=resources, inscricoes=enrolled)

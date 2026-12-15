@@ -6,7 +6,7 @@ descrevem as tabelas e colunas de que a API precisa, com os mesmos nomes do dici
 from datetime import date, datetime
 from typing import Optional
 
-from sqlalchemy import Column, Date, DateTime, Enum, ForeignKey, Integer, SmallInteger, String, Table
+from sqlalchemy import Boolean, Column, Date, DateTime, Enum, ForeignKey, Integer, SmallInteger, String, Table
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
@@ -107,3 +107,57 @@ class ParentalConsent(Base):
     responded_ip: Mapped[Optional[str]] = mapped_column(String(45))
 
     user: Mapped[User] = relationship(back_populates="parental_consent")
+
+
+# A.2 Recursos formativos e aprendizagem
+
+
+class ResourceState(Base):
+    """Estados de publicação de conteúdos (DRAFT, PUBLISHED, ARCHIVED)."""
+
+    __tablename__ = "resourcestates"
+    id: Mapped[int] = mapped_column(SmallInteger, primary_key=True)
+    state: Mapped[str] = mapped_column(String(50), unique=True)
+
+
+class ResourceType(Base):
+    """Tipos de recurso formativo (Workshop, Webinar)."""
+
+    __tablename__ = "resourcetypes"
+    id: Mapped[int] = mapped_column(SmallInteger, primary_key=True)
+    type: Mapped[str] = mapped_column(String(50), unique=True)
+
+
+class HealthArea(Base):
+    """Áreas de saúde (ex.: nutrição, saúde mental, sono)."""
+
+    __tablename__ = "healthareas"
+    id: Mapped[int] = mapped_column(SmallInteger, primary_key=True)
+    title: Mapped[str] = mapped_column(String(120))
+    resourcestate_id: Mapped[int] = mapped_column(ForeignKey("resourcestates.id"))
+
+
+class Resource(Base):
+    """Recursos formativos (workshops e webinars)."""
+
+    __tablename__ = "resources"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(150))
+    healtharea_id: Mapped[int] = mapped_column(ForeignKey("healthareas.id"))
+    resourcetype_id: Mapped[int] = mapped_column(ForeignKey("resourcetypes.id"))
+    resourcestate_id: Mapped[int] = mapped_column(ForeignKey("resourcestates.id"))
+
+    state: Mapped[ResourceState] = relationship()
+
+
+class ResourceUser(Base):
+    """Inscrições dos utilizadores nos recursos."""
+
+    __tablename__ = "resource_user"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    resource_id: Mapped[int] = mapped_column(ForeignKey("resources.id"))
+    favorite: Mapped[bool] = mapped_column(Boolean, default=False)
+    enrolled_at: Mapped[datetime] = mapped_column(DateTime)
+    completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime)
+    reminder_opt_in: Mapped[bool] = mapped_column(Boolean, default=False)

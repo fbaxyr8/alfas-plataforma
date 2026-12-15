@@ -12,7 +12,8 @@ from sqlalchemy import select  # noqa: E402
 
 from app import create_app  # noqa: E402
 from app.database import Base  # noqa: E402
-from app.models import Gender, Language, Role, SchoolYear, User, UserState  # noqa: E402
+from app.models import (Gender, HealthArea, Language, Resource, ResourceState, ResourceType,  # noqa: E402
+                        ResourceUser, Role, SchoolYear, User, UserState)
 from app.security import hash_password  # noqa: E402
 
 
@@ -29,6 +30,9 @@ REFERENCE_DATA = {
                                "PENDING_DELETION", "DELETED"]),
     Language: _rows("code", ["pt", "en"]),
     Role: _rows("name", ["user", "manager", "admin"]),
+    ResourceState: _rows("state", ["DRAFT", "PUBLISHED", "ARCHIVED"]),
+    ResourceType: _rows("type", ["Workshop", "Webinar"]),
+    HealthArea: [{"id": 1, "title": "Nutrição", "resourcestate_id": 2}],
 }
 
 
@@ -48,8 +52,9 @@ def app(tmp_path):
     engine = app.extensions["db_engine"]
     Base.metadata.create_all(engine)
     with Session(engine) as session:
-        for model, rows in REFERENCE_DATA.items():
+        for model, rows in REFERENCE_DATA.items():  # pela ordem do dicionário, por causa das FK
             session.add_all(model(**row) for row in rows)
+            session.flush()
         session.commit()
     yield app
     engine.dispose()
@@ -93,3 +98,20 @@ def login(client):
         assert resp.status_code == 200, resp.get_json()
         return {"Authorization": f"Bearer {resp.get_json()['token']}"}
     return _login
+
+
+def create_resource(db, name, state="PUBLISHED"):
+    """Cria um recurso formativo (workshop) na área de saúde de teste."""
+    resource = Resource(name=name, healtharea_id=1, resourcetype_id=1,
+                        state=db.scalar(select(ResourceState).where(ResourceState.state == state)))
+    db.add(resource)
+    db.commit()
+    return resource
+
+
+def enroll(db, user, resource, completed=False):
+    """Inscreve o utilizador no recurso, opcionalmente já concluído."""
+    when = datetime(2026, 12, 2, 18, 0)
+    db.add(ResourceUser(user_id=user.id, resource_id=resource.id, enrolled_at=when,
+                        completed_at=when if completed else None))
+    db.commit()
