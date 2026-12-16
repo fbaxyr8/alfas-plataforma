@@ -24,16 +24,26 @@ npm run build        # versão de produção em dist/ (é o que o CI verifica)
 src/
   main.jsx             ponto de entrada (React + router + sessão)
   api.js               pedidos à API Flask (JSON, cabeçalho Authorization)
-  auth.jsx             sessão do utilizador: login, logout e token (em sessionStorage)
+  useApi.js            hook para carregar dados da API (estado de carregamento e erro)
+  auth.jsx             sessão do utilizador: login, logout, token e atualização do nome
+  format.js            datas em português e cálculo da idade
   App.jsx              rotas da aplicação
   styles.css           estilos base (cores provisórias até ao guia de estilo, US_B003)
   components/
     Layout.jsx         estrutura comum: cabeçalho, conteúdo e rodapé
     Header.jsx         cabeçalho e navegação principal (menu que abre e fecha em ecrãs pequenos)
     Footer.jsx         rodapé
+    RequireAuth.jsx    protege as páginas que exigem sessão (envia para o login e volta)
+    AreaFilter.jsx     filtro por área de saúde (notícias e agenda)
+    LoadState.jsx      mensagens de carregamento, erro e lista vazia
   pages/
     Home.jsx           página inicial (provisória até ao protótipo, US_B001)
-    Login.jsx          página de login (US_B006)
+    HealthAreas.jsx    /areas – áreas de saúde (US_B007)
+    News.jsx           /noticias – notícias, com filtro por área (US_B007)
+    Agenda.jsx         /agenda – atividades próximas e já realizadas (US_B007)
+    Register.jsx       /registo – registo com consentimento parental para menores (US_B005)
+    Login.jsx          /login – página de login (US_B006)
+    Profile.jsx        /perfil – ver e editar os dados pessoais (US_B008)
     NotFound.jsx       página 404
 ```
 
@@ -42,3 +52,18 @@ src/
 O login (`/login`) envia o email e a palavra-passe para `POST /api/auth/login`. O token JWT e os
 dados básicos do utilizador ficam em `sessionStorage`, que se apaga ao fechar o separador. As
 páginas que precisem da API protegida obtêm o token com `useAuth()` e passam-no a `apiRequest`.
+
+## Páginas
+
+| Endereço | US | Sessão | O que faz |
+|---|---|---|---|
+| `/areas` | US_B007 | Não | Áreas de saúde publicadas, com ligações para as notícias e atividades de cada uma |
+| `/noticias` | US_B007 | Não | Notícias da mais recente para a mais antiga; filtro por área no endereço (`?area=`) |
+| `/agenda` | US_B007 | Não | Atividades próximas ou já realizadas (`?periodo=passadas`), com filtro por área |
+| `/registo` | US_B005 | Não | Registo; com data de nascimento de um menor de 18 anos, pede o nome e o email do encarregado de educação |
+| `/perfil` | US_B008 | Sim | Mostra os dados da conta e permite alterar nome, ano, género, idioma e fotografia |
+
+Os formulários validam os dados no browser com as mesmas regras da API e mostram por baixo de
+cada campo os erros devolvidos pela API (`campos`). O envio dos emails de confirmação e de
+consentimento parental fica para a Sprint C: por agora, as contas criadas no registo ficam em
+`PENDING_VERIFICATION`, e para entrar usam-se as contas de teste de `database/seed.sql`.

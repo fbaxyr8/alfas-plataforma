@@ -42,7 +42,7 @@ export default function Header() {
             ))}
             {user ? (
               <li className="nav-user">
-                <span>Olá, {user.name.split(' ')[0]}</span>
+                <NavLink to="/perfil" onClick={closeMenu}>Olá, {user.name.split(' ')[0]}</NavLink>
                 <button type="button" className="link-button" onClick={() => { logout(); closeMenu() }}>
                   Sair
                 </button>
