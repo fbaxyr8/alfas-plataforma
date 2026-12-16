@@ -48,9 +48,14 @@ export default function Header() {
                 </button>
               </li>
             ) : (
-              <li>
-                <NavLink to="/login" onClick={closeMenu}>Entrar</NavLink>
-              </li>
+              <>
+                <li>
+                  <NavLink to="/login" onClick={closeMenu}>Entrar</NavLink>
+                </li>
+                <li>
+                  <NavLink to="/registo" className="nav-cta" onClick={closeMenu}>Criar conta</NavLink>
+                </li>
+              </>
             )}
           </ul>
         </nav>

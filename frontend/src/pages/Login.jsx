@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
 
 // US_B006 – página de login. Envia as credenciais para POST /api/auth/login.
@@ -66,6 +66,7 @@ export default function Login() {
         <button type="submit" className="button" disabled={submitting}>
           {submitting ? 'A entrar…' : 'Entrar'}
         </button>
+        <p className="muted small">Ainda não tens conta? <Link to="/registo">Cria uma aqui</Link>.</p>
       </form>
     </section>
   )
