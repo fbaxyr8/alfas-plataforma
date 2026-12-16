@@ -2,9 +2,12 @@ import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
 
-// Ligações da navegação principal. As páginas seguintes (US_B005, US_B007, US_B008) acrescentam-se aqui.
+// Ligações da navegação principal: páginas públicas (US_B007), acessíveis sem sessão.
 const LINKS = [
   { to: '/', label: 'Início', end: true },
+  { to: '/areas', label: 'Áreas de saúde' },
+  { to: '/noticias', label: 'Notícias' },
+  { to: '/agenda', label: 'Agenda' },
 ]
 
 export default function Header() {
