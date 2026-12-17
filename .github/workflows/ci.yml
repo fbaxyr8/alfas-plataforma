@@ -48,6 +48,24 @@ jobs:
             mysql -h 127.0.0.1 -uroot -proot alfas < database/seed.sql
           fi
           mysql -h 127.0.0.1 -uroot -proot alfas -e "SHOW TABLES;"
+      - name: Verificar as queries da dashboard sobre os dados de exemplo
+        run: |
+          if [ ! -f database/seed.sql ]; then
+            echo "database/seed.sql ainda não existe – passo ignorado."
+            exit 0
+          fi
+          sql() { mysql -h 127.0.0.1 -uroot -proot alfas -N -B -e "$1"; }
+          check() {
+            if [ "$2" != "$3" ]; then echo "::error::$1: esperado '$3', obtido '$2'"; exit 1; fi
+            echo "$1: $2"
+          }
+          check "US_B013 registados e ativos" "$(sql "SELECT COUNT(u.id), SUM(s.state = 'ACTIVE')
+            FROM users u JOIN userstates s ON s.id = u.userstate_id WHERE s.state <> 'DELETED'")" "$(printf '9\t6')"
+          check "US_B014 recursos publicados e inscrições" "$(sql "SELECT
+            (SELECT COUNT(*) FROM resources r JOIN resourcestates s ON s.id = r.resourcestate_id
+             WHERE s.state = 'PUBLISHED'), (SELECT COUNT(*) FROM resource_user)")" "$(printf '4\t10')"
+          check "US_B015 recursos concluídos pela utilizadora 3" "$(sql "SELECT COUNT(*) FROM resource_user
+            WHERE user_id = 3 AND completed_at IS NOT NULL")" "2"
 
   frontend:
     name: Frontend (lint + build)
