@@ -1,4 +1,4 @@
-/* Estilos base. As cores e a tipografia definitivas vêm do guia de estilo (US_B003). */
+/* Estilos base, com os tokens do guia de estilo (docs/sprint-B/ui-ux/guia-de-estilo.md, US_B003). */
 :root {
   --cor-primaria: #1a7f74;
   --cor-primaria-escura: #12605a;
@@ -6,7 +6,8 @@
   --cor-texto-suave: #52606d;
   --cor-fundo: #f7faf9;
   --cor-superficie: #ffffff;
-  --cor-borda: #d9e2ec;
+  --cor-borda: #d9e2ec;          /* decorativa: cartões e divisórias */
+  --cor-borda-campo: #7b8794;    /* limite de campos e controlos: 3,66:1 sobre branco (WCAG 1.4.11) */
   --cor-erro: #b42318;
   --cor-sucesso: #067647;
   --cor-destaque: #e6f4f1;
@@ -22,6 +23,8 @@
 body { margin: 0; }
 h1, h2, h3 { line-height: 1.2; }
 a { color: var(--cor-primaria-escura); }
+/* Foco sempre visível na navegação por teclado (guia de estilo, RNF02) */
+:focus-visible { outline: 3px solid var(--cor-primaria); outline-offset: 2px; }
 
 .container { width: 100%; max-width: var(--largura-max); margin: 0 auto; padding: 0 1rem; }
 .layout { min-height: 100vh; display: flex; flex-direction: column; }
@@ -69,7 +72,7 @@ a { color: var(--cor-primaria-escura); }
 .form { display: flex; flex-direction: column; gap: 0.5rem; }
 .form label { font-weight: 600; margin-top: 0.5rem; }
 .form input, .form select, .filter select {
-  font: inherit; padding: 0.6rem 0.75rem; border: 1px solid var(--cor-borda); border-radius: var(--raio);
+  font: inherit; padding: 0.6rem 0.75rem; border: 1px solid var(--cor-borda-campo); border-radius: var(--raio);
   background: var(--cor-superficie); width: 100%;
 }
 .form input:focus, .form select:focus, .filter select:focus { outline: 2px solid var(--cor-primaria); outline-offset: 1px; border-color: var(--cor-primaria); }
@@ -108,9 +111,9 @@ a.button { display: inline-block; text-decoration: none; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; margin: 1rem 0; }
 .filter { display: flex; flex-direction: column; gap: 0.25rem; min-width: 220px; }
 .filter label { font-weight: 600; font-size: 0.9rem; }
-.segmented { display: inline-flex; border: 1px solid var(--cor-borda); border-radius: var(--raio); overflow: hidden; }
+.segmented { display: inline-flex; border: 1px solid var(--cor-borda-campo); border-radius: var(--raio); overflow: hidden; }
 .segmented button { font: inherit; border: 0; padding: 0.6rem 1rem; background: var(--cor-superficie); cursor: pointer; }
-.segmented button + button { border-left: 1px solid var(--cor-borda); }
+.segmented button + button { border-left: 1px solid var(--cor-borda-campo); }
 .segmented button[aria-pressed='true'] { background: var(--cor-primaria); color: #fff; font-weight: 600; }
 
 /* Perfil */
@@ -124,7 +127,7 @@ a.button { display: inline-block; text-decoration: none; }
 /* Ecrãs pequenos: a navegação passa a menu que abre e fecha */
 @media (max-width: 640px) {
   .menu-toggle {
-    display: block; padding: 0.5rem 0.75rem; border: 1px solid var(--cor-borda);
+    display: block; padding: 0.5rem 0.75rem; border: 1px solid var(--cor-borda-campo);
     border-radius: var(--raio); background: var(--cor-superficie); font: inherit;
   }
   .nav { display: none; width: 100%; padding-bottom: 0.75rem; }

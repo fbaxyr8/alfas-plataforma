@@ -67,3 +67,17 @@ Os formulários validam os dados no browser com as mesmas regras da API e mostra
 cada campo os erros devolvidos pela API (`campos`). O envio dos emails de confirmação e de
 consentimento parental fica para a Sprint C: por agora, as contas criadas no registo ficam em
 `PENDING_VERIFICATION`, e para entrar usam-se as contas de teste de `database/seed.sql`.
+
+## Acessibilidade (US_B022)
+
+As páginas seguem o guia de estilo (`docs/sprint-B/ui-ux/guia-de-estilo.md`) e o requisito RNF02
+(WCAG 2.1 nível AA):
+
+- contraste de texto ≥ 4,5:1 e limite dos campos ≥ 3:1 (`--cor-borda-campo`);
+- etiquetas visíveis em todos os campos; erros ligados ao campo com `aria-invalid` e `aria-describedby`;
+- ligação "Saltar para o conteúdo" e foco visível em todos os elementos;
+- mensagens de estado anunciadas aos leitores de ecrã (`role="alert"` e `role="status"`).
+
+Auditoria com o axe-core (regras WCAG 2.0/2.1 A e AA) em `/`, `/areas`, `/noticias`, `/agenda`,
+`/registo` (incluindo com erros e com o consentimento parental visível), `/login` e `/perfil`:
+0 violações.
