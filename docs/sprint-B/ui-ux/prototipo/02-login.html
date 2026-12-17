@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login · ALFAS (protótipo)</title>
+<link rel="stylesheet" href="prototipo.css">
+</head>
+<body>
+<header class="header"><div class="container"><a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-coracao"/></svg></span>ALFAS</a>
+<nav class="nav" aria-label="Navegação principal"><a href="#">Início</a><a href="#">Áreas de saúde</a><a href="04-recursos.html">Recursos</a><a href="#">Notícias</a><a href="#">Agenda</a><a href="02-login.html">Entrar</a><a class="button small" href="01-registo.html">Criar conta</a></nav>
+<button class="icon-button menu-button" aria-label="Abrir menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div></header>
+<main class="auth">
+<aside class="auth-aside"><h2>Bem-vindo de volta!</h2>
+<p class="hide-mobile">Workshops e webinars sobre saúde, pensados para jovens dos 12 aos 18 anos.</p>
+<ul><li><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Continua os recursos onde ficaste</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-grafico"/></svg><span>Vê a tua evolução entre o diagnóstico e o questionário final</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-calendario"/></svg><span>Não percas os próximos webinars</span></li></ul></aside>
+<div class="auth-form"><div class="card raised">
+<h1>Entrar</h1>
+<div class="alert error" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alerta"/></svg><span>Email ou palavra-passe incorretos.</span></div>
+<form class="form" novalidate>
+  <label for="email">Email</label>
+  <input class="input" id="email" type="email" value="ines.carvalho@escola.pt">
+  <div class="spread"><label for="pw">Palavra-passe</label><a class="small" href="#">Esqueceste-te da palavra-passe?</a></div>
+  <input class="input" id="pw" type="password" value="••••••••">
+  <label class="check"><input type="checkbox"> <span>Manter sessão iniciada neste dispositivo</span></label>
+  <button class="button block" type="button">Entrar</button>
+  <p class="small muted">Ainda não tens conta? <a href="01-registo.html">Cria uma aqui</a>.</p>
+</form>
+<div class="alert info small" style="margin-top:1rem"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Se a tua conta está à espera da autorização
+do encarregado de educação, mostramos-te esse estado depois de entrares.</span></div>
+</div></div>
+</main>
+<p class="proto-label">Protótipo US_B001 · Login</p>
+<script src="icones.js"></script>
+</body>
+</html>

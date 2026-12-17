@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administração · ALFAS (protótipo)</title>
+<link rel="stylesheet" href="prototipo.css">
+</head>
+<body>
+<div class="admin">
+<nav class="sidebar" aria-label="Backoffice"><a class="brand" href="#"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-coracao"/></svg></span>ALFAS</a>
+<span class="group">Geral</span>
+<a href="#" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-painel"/></svg> Dashboard</a>
+<span class="group">Conteúdos</span>
+<a href="#"><svg class="icon" aria-hidden="true"><use href="#i-livro"/></svg> Recursos</a><a href="#"><svg class="icon" aria-hidden="true"><use href="#i-certo"/></svg> Questionários</a><a href="#"><svg class="icon" aria-hidden="true"><use href="#i-ficheiro"/></svg> Notícias e publicações</a>
+<a href="#"><svg class="icon" aria-hidden="true"><use href="#i-calendario"/></svg> Agenda</a><a href="#"><svg class="icon" aria-hidden="true"><use href="#i-estrela"/></svg> Destaques</a>
+<span class="group">Administração</span>
+<a href="#"><svg class="icon" aria-hidden="true"><use href="#i-utilizadores"/></svg> Utilizadores</a><a href="#"><svg class="icon" aria-hidden="true"><use href="#i-escudo"/></svg> Consentimentos</a><a href="#"><svg class="icon" aria-hidden="true"><use href="#i-sair"/></svg> Sair</a>
+</nav>
+<main class="admin-main">
+<div class="spread"><div><h1>Dashboard</h1><p class="muted">Indicadores calculados a partir da base de dados · atualizado agora</p></div>
+<div class="row"><select class="select" style="width:auto"><option>Últimos 30 dias</option></select>
+<a class="button secondary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-transferir"/></svg> Exportar CSV</a></div></div>
+<div class="kpis" style="margin:1.5rem 0">
+<div class="card kpi"><div class="spread"><p class="label">Utilizadores registados</p><span class="muted"><svg class="icon" aria-hidden="true"><use href="#i-utilizadores"/></svg></span></div>
+<p class="value">9</p><p class="small muted" style="margin:0">6 ativos · 2 a aguardar ativação</p></div>
+<div class="card kpi"><div class="spread"><p class="label">Recursos publicados</p><span class="muted"><svg class="icon" aria-hidden="true"><use href="#i-livro"/></svg></span></div>
+<p class="value">4</p><p class="small muted" style="margin:0">1 rascunho · 1 arquivado</p></div>
+<div class="card kpi"><div class="spread"><p class="label">Inscrições</p><span class="muted"><svg class="icon" aria-hidden="true"><use href="#i-certo"/></svg></span></div>
+<p class="value">10</p><p class="small muted" style="margin:0">4 concluídas</p></div>
+<div class="card kpi"><div class="spread"><p class="label">Certificados emitidos</p><span class="muted"><svg class="icon" aria-hidden="true"><use href="#i-medalha"/></svg></span></div>
+<p class="value">3</p><p class="small muted" style="margin:0">Nota final ≥ 85%</p></div>
+</div>
+<div class="grid-2">
+<section class="card"><div class="spread"><h2>Ganho de aprendizagem por recurso</h2>
+<div class="legend"><span class="pre">Diagnóstico (média)</span><span>Final (média)</span></div></div>
+<div class="chart-bars" style="margin-top:1rem">
+<div class="bar-row"><span class="bar-label">Pequeno-almoço: a refeição que conta</span><div class="bar-track"><span class="bar-pos" style="width:100%"></span><span class="bar-pre" style="width:62%"></span></div><strong>+38</strong></div>
+<div class="bar-row"><span class="bar-label">Higiene do sono e ecrãs</span><div class="bar-track"><span class="bar-pos" style="width:100%"></span><span class="bar-pre" style="width:25%"></span></div><strong>+75</strong></div>
+<div class="bar-row"><span class="bar-label">Treino em casa sem equipamento</span><div class="bar-track"><span class="bar-pos" style="width:0%"></span><span class="bar-pre" style="width:0%"></span></div><span class="small muted">sem dados</span></div>
+</div></section>
+<section class="card"><h2>A precisar de atenção</h2>
+<div class="alert warning small"><svg class="icon" aria-hidden="true"><use href="#i-escudo"/></svg><span><strong>2 consentimentos pendentes</strong> · um expira a 21/12</span></div>
+<div class="alert info small" style="margin-top:.75rem"><svg class="icon" aria-hidden="true"><use href="#i-calendario"/></svg><span><strong>Webinar a 14/01</strong> · 2 de 100 lugares ocupados</span></div>
+<div class="alert error small" style="margin-top:.75rem"><svg class="icon" aria-hidden="true"><use href="#i-alerta"/></svg><span><strong>1 conta suspensa</strong> · rever o motivo</span></div>
+</section></div>
+<section class="card" style="margin-top:1.5rem"><div class="spread"><h2>Recursos</h2><a class="button small" href="#"><svg class="icon" aria-hidden="true"><use href="#i-mais"/></svg> Novo recurso</a></div>
+<div class="table-scroll"><table><thead><tr><th>Recurso</th><th>Área</th><th>Tipo</th><th>Estado</th><th>Inscrições</th><th>Ganho médio</th><th><span class="visually-hidden">Ações</span></th></tr></thead><tbody>
+<tr><td><strong>Pequeno-almoço: a refeição que conta</strong></td><td>Nutrição</td><td>Workshop</td><td><span class="tag success">Publicado</span></td><td>3</td><td>+38 p.p.</td><td><a href='#' aria-label='Editar'><svg class="icon" aria-hidden="true"><use href="#i-editar"/></svg></a></td></tr>
+<tr><td><strong>Ansiedade nos exames</strong></td><td>Saúde Mental</td><td>Webinar</td><td><span class="tag success">Publicado</span></td><td>2</td><td>—</td><td><a href='#' aria-label='Editar'><svg class="icon" aria-hidden="true"><use href="#i-editar"/></svg></a></td></tr>
+<tr><td><strong>Higiene do sono e ecrãs</strong></td><td>Sono</td><td>Workshop</td><td><span class="tag success">Publicado</span></td><td>3</td><td>+75 p.p.</td><td><a href='#' aria-label='Editar'><svg class="icon" aria-hidden="true"><use href="#i-editar"/></svg></a></td></tr>
+<tr><td><strong>Treino em casa sem equipamento</strong></td><td>Atividade Física</td><td>Workshop</td><td><span class="tag success">Publicado</span></td><td>2</td><td>—</td><td><a href='#' aria-label='Editar'><svg class="icon" aria-hidden="true"><use href="#i-editar"/></svg></a></td></tr>
+<tr><td><strong>Rótulos alimentares sem mistério</strong></td><td>Nutrição</td><td>Webinar</td><td><span class="tag warning">Rascunho</span></td><td>0</td><td>—</td><td><a href='#' aria-label='Editar'><svg class="icon" aria-hidden="true"><use href="#i-editar"/></svg></a></td></tr>
+</tbody></table></div></section>
+</main></div>
+<p class="proto-label">Protótipo US_B001 · Administração</p>
+<script src="icones.js"></script>
+</body>
+</html>
