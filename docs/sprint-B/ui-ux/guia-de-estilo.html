@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de estilo · ALFAS</title>
+<link rel="stylesheet" href="prototipo/prototipo.css">
+<style>
+  .swatches { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .swatch { border: 1px solid var(--borda); border-radius: var(--raio); overflow: hidden; background: var(--superficie); }
+  .swatch .chip { height: 72px; display: flex; align-items: flex-end; padding: .5rem .75rem; font-weight: 700; }
+  .swatch p { margin: 0; padding: .5rem .75rem; font-size: .8125rem; }
+  .icons { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .icons figure { margin: 0; text-align: center; font-size: .75rem; color: var(--texto-suave); }
+  .icons .icon { width: 28px; height: 28px; color: var(--texto); }
+  .type-scale p { margin: 0 0 .5rem; }
+  .spec { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8125rem; color: var(--texto-suave); }
+  .demo { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  h2 { margin-top: 2.5rem; }
+</style>
+</head>
+<body>
+<header class="header"><div class="container"><a class="brand" href="prototipo/index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-coracao"/></svg></span>ALFAS</a>
+<span class="muted" style="margin-left:auto">Guia de estilo web · US_B003</span></div></header>
+<main class="container section">
+<h1>Guia de estilo web</h1>
+<p class="muted">Elementos gráficos da plataforma ALFAS. Os valores são os mesmos do frontend React
+(<span class="spec">frontend/src/styles.css</span>) e do protótipo. Ver também <span class="spec">guia-de-estilo.md</span>.</p>
+
+<h2>1. Paleta de cores</h2>
+<div class="swatches">
+  <div class="swatch"><div class="chip" style="background:#1a7f74;color:#fff">Primária</div><p>#1A7F74 · botões, ligações ativas<br>Branco sobre ela: 4,85:1</p></div>
+  <div class="swatch"><div class="chip" style="background:#12605a;color:#fff">Primária escura</div><p>#12605A · hover, ligações<br>Sobre branco: 7,38:1</p></div>
+  <div class="swatch"><div class="chip" style="background:#e6f4f1;color:#12605a">Destaque</div><p>#E6F4F1 · etiquetas, seleção</p></div>
+  <div class="swatch"><div class="chip" style="background:#1f2933;color:#fff">Texto</div><p>#1F2933 · texto principal, rodapé<br>Sobre branco: 14,76:1</p></div>
+  <div class="swatch"><div class="chip" style="background:#52606d;color:#fff">Texto suave</div><p>#52606D · texto secundário<br>Sobre branco: 6,46:1</p></div>
+  <div class="swatch"><div class="chip" style="background:#f7faf9;color:#1f2933">Fundo</div><p>#F7FAF9 · fundo das páginas</p></div>
+  <div class="swatch"><div class="chip" style="background:#d9e2ec;color:#1f2933">Borda</div><p>#D9E2EC · divisórias e cartões (decorativa)</p></div>
+  <div class="swatch"><div class="chip" style="background:#7b8794;color:#fff">Borda de campo</div><p>#7B8794 · limite dos campos<br>Sobre branco: 3,66:1</p></div>
+  <div class="swatch"><div class="chip" style="background:#b42318;color:#fff">Erro</div><p>#B42318 · fundo #FEF3F2<br>Sobre branco: 6,57:1</p></div>
+  <div class="swatch"><div class="chip" style="background:#067647;color:#fff">Sucesso</div><p>#067647 · fundo #ECFDF3<br>Sobre branco: 5,69:1</p></div>
+  <div class="swatch"><div class="chip" style="background:#93370d;color:#fff">Aviso</div><p>#93370D · fundo #FEF0C7<br>Sobre o fundo: 6,62:1</p></div>
+</div>
+<p class="small muted" style="margin-top:1rem">Cores das áreas de saúde (só em capas, badges e ilustrações, nunca para texto):</p>
+<div class="demo">
+  <span class="badge-medal" style="background:#f2994a;width:56px;height:56px"><svg class="icon" aria-hidden="true"><use href="#i-maca"/></svg></span> Nutrição #F2994A
+  <span class="badge-medal" style="background:#7b61ff;width:56px;height:56px"><svg class="icon" aria-hidden="true"><use href="#i-mente"/></svg></span> Saúde Mental #7B61FF
+  <span class="badge-medal" style="background:#2f80ed;width:56px;height:56px"><svg class="icon" aria-hidden="true"><use href="#i-lua"/></svg></span> Sono #2F80ED
+  <span class="badge-medal" style="background:#27ae60;width:56px;height:56px"><svg class="icon" aria-hidden="true"><use href="#i-atividade"/></svg></span> Atividade Física #27AE60
+</div>
+
+<h2>2. Tipografia</h2>
+<p>Fonte do sistema (<span class="spec">system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif</span>): não há
+download de fontes, o que ajuda a carregar as páginas em menos de 2 s em 4G (RNF08). Base de 16 px, altura de linha 1,5.</p>
+<div class="card type-scale">
+  <p style="font-size:2.25rem;font-weight:800;line-height:1.2">Título 1 · 28–36 px, 800</p>
+  <p style="font-size:1.5rem;font-weight:700">Título 2 · 24 px, 700</p>
+  <p style="font-size:1.125rem;font-weight:700">Título 3 · 18 px, 700</p>
+  <p>Corpo · 16 px, 400. Frases curtas e linguagem simples, a tratar o utilizador por "tu" (RNF03).</p>
+  <p class="small muted">Texto secundário · 14 px, cor texto suave</p>
+  <p><strong>Etiquetas dos campos e botões · 16 px, 700</strong></p>
+</div>
+
+<h2>3. Iconografia</h2>
+<p>Ícones de linha 24 × 24, traço de 2 px, cantos arredondados, cor herdada do texto. Acompanham sempre um texto
+ou têm <span class="spec">aria-label</span>; os decorativos levam <span class="spec">aria-hidden="true"</span>.</p>
+<div class="card"><div class="icons" id="icones"></div></div>
+
+<h2>4. Componentes</h2>
+<div class="card stack">
+  <div><p class="label">Botões (altura mínima 44 px)</p>
+    <div class="demo"><a class="button" href="#">Primário</a><a class="button secondary" href="#">Secundário</a>
+    <a class="button ghost" href="#">Terciário</a><a class="button danger" href="#">Destrutivo</a><a class="button small" href="#">Pequeno</a>
+    <button class="button" disabled>Desativado</button></div></div>
+  <div class="form-row">
+    <div class="form"><label for="a">Campo normal</label><input class="input" id="a" value="Inês Carvalho"></div>
+    <div class="form"><label for="b">Campo com erro</label><input class="input" id="b" value="ines@" aria-invalid="true">
+      <p class="field-error"><svg class="icon" aria-hidden="true"><use href="#i-alerta"/></svg> Email inválido.</p></div>
+  </div>
+  <div><p class="label">Etiquetas de estado</p><div class="demo"><span class="tag">Inscrito</span><span class="tag success">Concluído</span>
+    <span class="tag warning">Rascunho</span><span class="tag error">Suspensa</span><span class="tag neutral">Arquivado</span></div></div>
+  <div><p class="label">Alertas</p><div class="stack">
+    <div class="alert info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Informação: a conta fica ativa depois do consentimento.</span></div>
+    <div class="alert success"><svg class="icon" aria-hidden="true"><use href="#i-certo"/></svg><span>Sucesso: perfil atualizado.</span></div>
+    <div class="alert error"><svg class="icon" aria-hidden="true"><use href="#i-alerta"/></svg><span>Erro: email ou palavra-passe incorretos.</span></div></div></div>
+  <div><p class="label">Progresso e badges</p><div class="demo" style="gap:1.5rem">
+    <div style="width:240px"><div class="progress"><span style="width:60%"></span></div><p class="small muted">60% do nível visto</p></div>
+    <span class="badge-medal" style="background:#2f80ed"><svg class="icon" aria-hidden="true"><use href="#i-lua"/></svg></span>
+    <span class="badge-medal locked"><svg class="icon" aria-hidden="true"><use href="#i-cadeado"/></svg></span></div></div>
+</div>
+
+<h2>5. Espaçamento, forma e grelha</h2>
+<div class="card"><ul>
+  <li>Escala de espaços: 4, 8, 12, 16, 24, 32, 48 px.</li>
+  <li>Raio: 8 px em campos e botões; 16 px em cartões.</li>
+  <li>Largura máxima do conteúdo: 1120 px; margens laterais de 16 px.</li>
+  <li>Pontos de quebra: 640 px (telemóvel: menu recolhido, uma coluna) e 900 px (tablet: colunas laterais passam para baixo).</li>
+  <li>Áreas de toque com pelo menos 44 × 44 px; foco sempre visível (contorno de 3 px na cor primária).</li>
+</ul></div>
+</main>
+<script src="prototipo/icones.js"></script>
+<script>
+  document.getElementById('icones').innerHTML = window.ALFAS_ICONES.map(function (n) {
+    return '<figure><svg class="icon" aria-hidden="true"><use href="#i-' + n + '"/></svg><figcaption>' + n + '</figcaption></figure>';
+  }).join('');
+</script>
+</body>
+</html>
