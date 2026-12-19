@@ -34,9 +34,19 @@ export function AuthProvider({ children }) {
     setSession(null)
   }, [])
 
+  // Atualiza os dados do utilizador guardados na sessão (por exemplo, o nome depois de editar o perfil).
+  const updateUser = useCallback((changes) => {
+    setSession((current) => {
+      if (!current) return current
+      const updated = { ...current, user: { ...current.user, ...changes } }
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(updated))
+      return updated
+    })
+  }, [])
+
   const value = useMemo(
-    () => ({ user: session?.user ?? null, token: session?.token ?? null, login, logout }),
-    [session, login, logout],
+    () => ({ user: session?.user ?? null, token: session?.token ?? null, login, logout, updateUser }),
+    [session, login, logout, updateUser],
   )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

@@ -33,6 +33,10 @@ flake8 .
 | GET | `/api/stats/users` | US_B013 | N.º de utilizadores registados e ativos (manager/admin) |
 | GET | `/api/stats/platform` | US_B014 | N.º de recursos publicados e de inscrições (manager/admin) |
 | GET | `/api/stats/users/<id>/completed` | US_B015 | N.º de recursos concluídos por um utilizador |
+| GET | `/api/health-areas` | US_B007 | Áreas de saúde publicadas (público) |
+| GET | `/api/news` | US_B007 | Notícias publicadas; filtro `?area=<id>` (público) |
+| GET | `/api/activities` | US_B007 | Agenda: `?periodo=proximas` (omissão) ou `passadas`; filtro `?area=<id>` (público) |
+| GET | `/api/lookups` | US_B005, US_B008 | Géneros, anos de escolaridade e idiomas para os formulários (público) |
 
 Os endpoints protegidos exigem o cabeçalho `Authorization: Bearer <token>`.
 Os erros têm sempre o formato `{"erro": "mensagem"}`; os de validação incluem `"campos"`, com a
@@ -97,3 +101,24 @@ equivalente à que o SQLAlchemy gera, para servir de referência no relatório.
 - `GET /api/stats/users/<id>/completed` → `{"utilizador": 7, "recursos_concluidos": 3}`. Conta as
   inscrições do utilizador com `completed_at` preenchido. O próprio utilizador pode consultar os
   seus valores; managers e administradores podem consultar os de qualquer utilizador.
+
+### Conteúdos públicos (US_B007)
+
+Não exigem sessão e só devolvem conteúdos no estado `PUBLISHED`.
+
+- `GET /api/health-areas` → lista de `{"id", "title", "subtitle", "description", "icon", "img_url", "video_url"}`.
+- `GET /api/news?area=3` → notícias da mais recente para a mais antiga (máximo 50), cada uma com
+  `{"id", "title", "description", "author", "news_date", "img_url", "healtharea": {"id", "title"} | null}`.
+- `GET /api/activities?periodo=proximas&area=3` → atividades a partir de agora, da mais próxima
+  para a mais distante; com `periodo=passadas`, as anteriores, da mais recente para a mais antiga.
+  As datas vêm em UTC (`"2027-01-14T18:00:00"`).
+- `GET /api/lookups` → `{"genders": [...], "schoolyears": [...], "languages": [...]}`, com os
+  valores das tabelas de domínio usados nos formulários de registo e de perfil.
+
+Um `?area=` ou `?periodo=` inválido devolve `400`.
+
+## Ligação ao MySQL
+
+A API usa o PyMySQL com o pacote `cryptography`, necessário para a autenticação por omissão do
+MySQL 8 (`caching_sha2_password`). Para criar a base de dados e carregar os dados de exemplo, ver
+`database/README.md`.

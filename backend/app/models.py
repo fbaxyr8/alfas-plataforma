@@ -6,7 +6,8 @@ descrevem as tabelas e colunas de que a API precisa, com os mesmos nomes do dici
 from datetime import date, datetime
 from typing import Optional
 
-from sqlalchemy import Boolean, Column, Date, DateTime, Enum, ForeignKey, Integer, SmallInteger, String, Table
+from sqlalchemy import (Boolean, Column, Date, DateTime, Enum, ForeignKey, Integer, SmallInteger, String, Table,
+                        Text)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
@@ -134,7 +135,14 @@ class HealthArea(Base):
     __tablename__ = "healthareas"
     id: Mapped[int] = mapped_column(SmallInteger, primary_key=True)
     title: Mapped[str] = mapped_column(String(120))
+    subtitle: Mapped[Optional[str]] = mapped_column(String(200))
+    description: Mapped[Optional[str]] = mapped_column(Text)
+    icon: Mapped[Optional[str]] = mapped_column(String(60))
+    img_url: Mapped[Optional[str]] = mapped_column(String(255))
+    video_url: Mapped[Optional[str]] = mapped_column(String(255))
     resourcestate_id: Mapped[int] = mapped_column(ForeignKey("resourcestates.id"))
+
+    state: Mapped[ResourceState] = relationship()
 
 
 class Resource(Base):
@@ -161,3 +169,39 @@ class ResourceUser(Base):
     enrolled_at: Mapped[datetime] = mapped_column(DateTime)
     completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime)
     reminder_opt_in: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+# A.3 Biblioteca virtual e conteúdos
+
+
+class News(Base):
+    """Notícias."""
+
+    __tablename__ = "news"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    title: Mapped[str] = mapped_column(String(200))
+    description: Mapped[Optional[str]] = mapped_column(Text)
+    author: Mapped[Optional[str]] = mapped_column(String(120))
+    news_date: Mapped[date] = mapped_column(Date)
+    img_url: Mapped[Optional[str]] = mapped_column(String(255))
+    healtharea_id: Mapped[Optional[int]] = mapped_column(ForeignKey("healthareas.id"))
+    resourcestate_id: Mapped[int] = mapped_column(ForeignKey("resourcestates.id"))
+
+    healtharea: Mapped[Optional[HealthArea]] = relationship()
+    state: Mapped[ResourceState] = relationship()
+
+
+class Activity(Base):
+    """Agenda de atividades."""
+
+    __tablename__ = "activities"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    title: Mapped[str] = mapped_column(String(200))
+    description: Mapped[Optional[str]] = mapped_column(Text)
+    activity_datetime: Mapped[datetime] = mapped_column(DateTime)
+    url: Mapped[Optional[str]] = mapped_column(String(255))
+    healtharea_id: Mapped[Optional[int]] = mapped_column(ForeignKey("healthareas.id"))
+    resourcestate_id: Mapped[int] = mapped_column(ForeignKey("resourcestates.id"))
+
+    healtharea: Mapped[Optional[HealthArea]] = relationship()
+    state: Mapped[ResourceState] = relationship()

@@ -2,9 +2,12 @@ import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
 
-// Ligações da navegação principal. As páginas seguintes (US_B005, US_B007, US_B008) acrescentam-se aqui.
+// Ligações da navegação principal: páginas públicas (US_B007), acessíveis sem sessão.
 const LINKS = [
   { to: '/', label: 'Início', end: true },
+  { to: '/areas', label: 'Áreas de saúde' },
+  { to: '/noticias', label: 'Notícias' },
+  { to: '/agenda', label: 'Agenda' },
 ]
 
 export default function Header() {
@@ -39,15 +42,20 @@ export default function Header() {
             ))}
             {user ? (
               <li className="nav-user">
-                <span>Olá, {user.name.split(' ')[0]}</span>
+                <NavLink to="/perfil" onClick={closeMenu}>Olá, {user.name.split(' ')[0]}</NavLink>
                 <button type="button" className="link-button" onClick={() => { logout(); closeMenu() }}>
                   Sair
                 </button>
               </li>
             ) : (
-              <li>
-                <NavLink to="/login" onClick={closeMenu}>Entrar</NavLink>
-              </li>
+              <>
+                <li>
+                  <NavLink to="/login" onClick={closeMenu}>Entrar</NavLink>
+                </li>
+                <li>
+                  <NavLink to="/registo" className="nav-cta" onClick={closeMenu}>Criar conta</NavLink>
+                </li>
+              </>
             )}
           </ul>
         </nav>
