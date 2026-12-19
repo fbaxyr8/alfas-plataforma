@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listagem de recursos · ALFAS (protótipo)</title>
+<link rel="stylesheet" href="prototipo.css">
+</head>
+<body>
+<header class="header"><div class="container"><a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-coracao"/></svg></span>ALFAS</a>
+<nav class="nav" aria-label="Navegação principal"><a href="#">Início</a><a href="#">Áreas de saúde</a><a href="04-recursos.html" aria-current="page">Recursos</a><a href="#">Notícias</a><a href="#">Agenda</a><span class="user"><a href="03-perfil.html"><svg class="icon" aria-hidden="true"><use href="#i-utilizador"/></svg> Inês</a></span></nav>
+<button class="icon-button menu-button" aria-label="Abrir menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div></header>
+<main class="container section">
+<div class="spread"><div><h1>Recursos</h1><p class="muted">Workshops e webinars para aprenderes ao teu ritmo.</p></div></div>
+<form class="card flat" style="padding:1rem;margin:1rem 0 1.5rem" role="search">
+  <div class="row" style="align-items:flex-end">
+    <div style="flex:2 1 260px"><label class="label" for="q">Pesquisar</label>
+      <div style="position:relative"><input class="input" id="q" placeholder="Ex.: sono, exames, pequeno-almoço"
+      style="padding-left:2.5rem"><span style="position:absolute;left:.8rem;top:.7rem;color:var(--texto-suave)"><svg class="icon" aria-hidden="true"><use href="#i-pesquisa"/></svg></span></div></div>
+    <div style="flex:1 1 160px"><label class="label" for="area">Área de saúde</label><select class="select" id="area"><option>Todas</option></select></div>
+    <div style="flex:1 1 140px"><label class="label" for="tipo">Tipo</label><select class="select" id="tipo"><option>Todos</option></select></div>
+    <div style="flex:1 1 140px"><label class="label" for="nivel">Nível</label><select class="select" id="nivel"><option>Todos</option></select></div>
+  </div>
+  <div class="row" style="margin-top:.75rem"><span class="small muted">Filtros rápidos:</span>
+    <span class="tag">Inscrito</span><span class="tag neutral">Favoritos</span><span class="tag neutral">Ao vivo esta semana</span></div>
+</form>
+<p class="small muted">4 recursos</p>
+<div class="grid">
+<article class="card resource-card"><div class="cover nutricao"><svg class="icon" aria-hidden="true"><use href="#i-maca"/></svg><span class="tag">Workshop</span></div>
+<div class="body"><p class="small muted" style="margin:0">Nutrição</p><h3><a href="05-recurso.html">Pequeno-almoço: a refeição que conta</a></h3>
+<div class="meta"><span><svg class="icon" aria-hidden="true"><use href="#i-relogio"/></svg> 45 min</span><span><svg class="icon" aria-hidden="true"><use href="#i-livro"/></svg> 2 níveis</span></div>
+<div class="footer-row"><span class="tag success"><svg class="icon" aria-hidden="true"><use href="#i-certo"/></svg> Concluído</span><button class="icon-button" aria-label="Favorito" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-coracao"/></svg></button></div>
+</div></article>
+<article class="card resource-card"><div class="cover mental"><svg class="icon" aria-hidden="true"><use href="#i-mente"/></svg><span class="tag">Webinar</span></div>
+<div class="body"><p class="small muted" style="margin:0">Saúde Mental · 14 jan., 18:00</p><h3><a href="05-recurso.html">Ansiedade nos exames: estratégias que funcionam</a></h3>
+<div class="meta"><span><svg class="icon" aria-hidden="true"><use href="#i-relogio"/></svg> 60 min</span><span><svg class="icon" aria-hidden="true"><use href="#i-utilizadores"/></svg> 2/100 lugares</span></div>
+<div class="footer-row"><span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-certo"/></svg> Inscrito</span><button class="icon-button" aria-label="Favorito" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-coracao"/></svg></button></div>
+</div></article>
+<article class="card resource-card"><div class="cover sono"><svg class="icon" aria-hidden="true"><use href="#i-lua"/></svg><span class="tag">Workshop</span></div>
+<div class="body"><p class="small muted" style="margin:0">Sono</p><h3><a href="05-recurso.html">Higiene do sono e ecrãs</a></h3>
+<div class="meta"><span><svg class="icon" aria-hidden="true"><use href="#i-relogio"/></svg> 40 min</span><span><svg class="icon" aria-hidden="true"><use href="#i-livro"/></svg> 2 níveis</span></div>
+<div class="footer-row"><span class="tag success"><svg class="icon" aria-hidden="true"><use href="#i-certo"/></svg> Concluído</span><button class="icon-button" aria-label="Favorito" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-coracao"/></svg></button></div>
+</div></article>
+<article class="card resource-card"><div class="cover fisica"><svg class="icon" aria-hidden="true"><use href="#i-atividade"/></svg><span class="tag">Workshop</span></div>
+<div class="body"><p class="small muted" style="margin:0">Atividade Física</p><h3><a href="05-recurso.html">Treino em casa sem equipamento</a></h3>
+<div class="meta"><span><svg class="icon" aria-hidden="true"><use href="#i-relogio"/></svg> 30 min</span><span><svg class="icon" aria-hidden="true"><use href="#i-livro"/></svg> 1 nível</span></div>
+<div class="footer-row"><a class="button small" href="05-recurso.html">Inscrever-me</a><button class="icon-button" aria-label="Favorito" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-coracao"/></svg></button></div>
+</div></article>
+</div>
+</main><footer class="footer"><div class="container"><span>ALFAS – Literacia em Saúde para Jovens</span>
+<span>Política de privacidade · Termos · Contactos</span></div></footer>
+<p class="proto-label">Protótipo US_B001 · Listagem de recursos</p>
+<script src="icones.js"></script>
+</body>
+</html>
