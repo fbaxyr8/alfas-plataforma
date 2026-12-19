@@ -4,6 +4,7 @@
 |---|---|---|
 | `LEI-SMUL1-PI-SB-R-LeonardoCardoso-EricoVeloso-MartimFerreira.pdf` | US_B019 | Relatório da Sprint B (74 páginas), no modelo do relatório: capítulos da Sprint A atualizados, estudo de UI/UX (3.3), desenvolvimento (3.4) e Anexo A |
 | `LEI-SMUL1-PI-SB-R-LeonardoCardoso-EricoVeloso-MartimFerreira.docx` | US_B019 | Versão editável do mesmo relatório (Word), para completar na Sprint C |
+| `ALFAS-Sprint-Review-B.pdf` | US_B018 | Apresentação da sprint review (16 diapositivos), exportada em PDF |
 | [`ui-ux/`](ui-ux/) | US_B001 a US_B003 | Protótipo de alta fidelidade, personas e guia de estilo |
 
 ## Apresentação da sprint review (US_B018)
@@ -18,7 +19,7 @@ Share › Export, em PDF ou PowerPoint. Inclui os diapositivos pedidos no enunci
 4. conclusão e próximos passos (Sprint C);
 5. autoavaliação da equipa e de cada elemento.
 
-A exportação em PDF fica nesta pasta como `ALFAS-Sprint-Review-B.pdf`, como na Sprint A.
+A exportação em PDF está nesta pasta: [`ALFAS-Sprint-Review-B.pdf`](ALFAS-Sprint-Review-B.pdf), como na Sprint A.
 
 ## Como foi feito o relatório
 
