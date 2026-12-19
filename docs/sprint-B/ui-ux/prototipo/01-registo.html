@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registo · ALFAS (protótipo)</title>
+<link rel="stylesheet" href="prototipo.css">
+</head>
+<body>
+<header class="header"><div class="container"><a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-coracao"/></svg></span>ALFAS</a>
+<nav class="nav" aria-label="Navegação principal"><a href="#">Início</a><a href="#">Áreas de saúde</a><a href="04-recursos.html">Recursos</a><a href="#">Notícias</a><a href="#">Agenda</a><a href="02-login.html">Entrar</a><a class="button small" href="01-registo.html">Criar conta</a></nav>
+<button class="icon-button menu-button" aria-label="Abrir menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div></header>
+<main class="auth">
+<aside class="auth-aside"><h2>Cria a tua conta e começa a aprender</h2>
+<p class="hide-mobile">Workshops e webinars sobre saúde, pensados para jovens dos 12 aos 18 anos.</p>
+<ul><li><svg class="icon" aria-hidden="true"><use href="#i-livro"/></svg><span>Recursos sobre nutrição, sono, saúde mental e atividade física</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-medalha"/></svg><span>Badges e certificados quando chegas aos 85% no questionário final</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-escudo"/></svg><span>Os teus dados são protegidos: pedimos só o necessário (RGPD)</span></li></ul></aside>
+<div class="auth-form"><div class="card raised">
+<h1>Criar conta</h1>
+<p class="muted small">Os campos marcados com * são obrigatórios.</p>
+<form class="form" novalidate>
+  <label for="nome">Nome completo *</label>
+  <input class="input" id="nome" value="Matilde Pereira">
+  <label for="email">Email *</label>
+  <input class="input" id="email" type="email" value="matilde.pereira@escola.pt">
+  <div class="form-row">
+    <div><label for="pw">Palavra-passe *</label><input class="input" id="pw" type="password" value="segredo2026">
+      <div class="password-meter" aria-hidden="true"><span style="width:75%"></span></div>
+      <p class="hint">Forte · 8 a 64 caracteres, com letra e algarismo</p></div>
+    <div><label for="pw2">Repetir palavra-passe *</label>
+      <input class="input" id="pw2" type="password" value="segredo2025" aria-invalid="true" aria-describedby="pw2-erro">
+      <p class="field-error" id="pw2-erro"><svg class="icon" aria-hidden="true"><use href="#i-alerta"/></svg> As palavras-passe não coincidem.</p></div>
+  </div>
+  <div class="form-row">
+    <div><label for="nasc">Data de nascimento *</label><input class="input" id="nasc" value="18/04/2012"></div>
+    <div><label for="ano">Ano de escolaridade *</label>
+      <select class="select" id="ano"><option>8.º ano</option></select></div>
+  </div>
+  <label for="genero">Género</label>
+  <select class="select" id="genero"><option>Prefiro não indicar</option></select>
+  <fieldset class="fieldset-consent">
+    <legend><svg class="icon" aria-hidden="true"><use href="#i-escudo"/></svg> Consentimento parental</legend>
+    <p class="small">Como tens menos de 18 anos, enviamos um pedido de autorização ao teu encarregado de
+    educação. A tua conta fica ativa quando ele aceitar (o pedido é válido durante 7 dias).</p>
+    <div class="form"><label for="ee">Nome do encarregado de educação *</label>
+      <input class="input" id="ee" value="Carla Pereira">
+      <label for="ee-email">Email do encarregado de educação *</label>
+      <input class="input" id="ee-email" value="carla.pereira@familia.pt"></div>
+  </fieldset>
+  <label class="check"><input type="checkbox" checked> <span>Li e aceito a <a href="#">política de privacidade</a>
+  e os <a href="#">termos de utilização</a>.</span></label>
+  <button class="button block" type="button">Criar conta</button>
+  <p class="small muted">Já tens conta? <a href="02-login.html">Entra aqui</a>.</p>
+</form></div></div>
+</main>
+<p class="proto-label">Protótipo US_B001 · Registo</p>
+<script src="icones.js"></script>
+</body>
+</html>
